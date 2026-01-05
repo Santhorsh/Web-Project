@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MASTER PAINTS</title>
+    <link rel="stylesheet" href="login.css" type="text/css">
+    <script src="login.js"></script>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Login</h2>
+    <form action="login.php" method="post" onsubmit="return validateForm()">
+        <input type="text" id="username" name="username" placeholder="Enter Username" required>
+        <input type="password" id="password" name="password" placeholder="Enter Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="links">
+       
+        <br>
+        <a href="register.html" class="register-link">Don't have an account? Register here</a>
+        <br>
+        <a href="home.html" class="home-link">Return to Home Page</a>
+
+    </div>
+</div>
+
+</body>
+</html>

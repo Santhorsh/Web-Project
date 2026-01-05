@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASTER PAINTS-Services</title>
+    <link rel="stylesheet" href="Service.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <img src="logo.png" alt="Master Paints Logo">
+            <h1>MASTER PAINTS (Pvt) Ltd.</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="About us.html">About Us</a></li>
+                <li><a href="colour shades.html">Colour Shades</a></li>
+                <li><a href="Service.html">Services</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="hero">
+
+    </section>
+
+
+    <section class="services">
+        <h2>Our Services</h2>
+        <div class="service-grid">
+            <div class="service">
+                <img src="custom colour.jpg"><h3>Custom Colours</h3>
+                <p>You can get any color you wish for.</p>
+                
+                <button class="service-button" onclick="toggleDescription(this)">Learn More</button>
+                <p class="service-description" style="display: none;">We offer a wide variety of custom color options for your vehicle, ensuring a perfect match for your style.</p>
+
+            </div>
+            <script>
+                function toggleDescription(button) {
+                    let description = button.nextElementSibling;
+                    if (description.style.display === "none") {
+                        description.style.display = "block";
+                        button.textContent = "Show Less";
+                    } else {
+                        description.style.display = "none";
+                        button.textContent = "Learn More";
+                    }
+                }
+
+            </script>
+    
+            <div class="service">
+                <img src="shipping.webp"> <h3>Express Delivery</h3>
+                <p>Free delivery within 5kms.</p>
+                <p>.</p>
+                <button class="service-button" onclick="toggleDescription(this)">Learn More</button>
+                <p class="service-description" style="display: none;">Our Express Delivery service ensures your paint is delivered within hours, free for locations within 5km. Contact us for more details.</p>   
+            </div>      
+        </div>
+        </section>
+        
+            
+        
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="footer-icons">
+                    <div>
+                        <a href="https://www.facebook.com" target="_blank"><img src="Facebook.png" alt="Facebook"></a>
+                        <p>Facebook</p>
+                    </div>
+                    <div>
+                        <a href="https://www.instagram.com" target="_blank"><img src="instagram.png" alt="Instagram"></a>
+                        <p>Instagram</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><img src="telephone.jpg" alt="Contact" style="width: 20px;"> 077 730 0374 <br>075 626 4364</p>
+                <p><img src="Email.jpg" alt="Email" style="width: 20px;"> masterpaintscenter@gmail.com</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Location</h3>
+                <p><img src="location.jpg" alt="Location" style="width: 20px;"> 80/5A/3, Kalapaluwawa Road, <br>Rajagiriya</p>
+            </div>
+        </div>
+
+        <p>&copy; 2023 MASTER PAINTS (Pvt) Ltd. All rights reserved.</p>
+    </footer>  
+</body>
+</html>
+
+
+

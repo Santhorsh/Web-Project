@@ -1,0 +1,193 @@
+<html>
+    <head>
+        <title>MASTER PAINT-Shades</title>
+        <link rel="stylesheet" href="shades.css">
+    </head>
+    <body>
+       
+       
+            <header>
+                <div class="header-left">
+                    <img src="logo.png" alt="Master Paints Logo">
+                    <h1>MASTER PAINTS (Pvt) Ltd.</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="About us.html">About Us</a></li>
+                        <li><a href="companies & products.html">Product & Companies</a></li>
+                        <li><a href="colour shades.html">Colour Shades</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        
+                        </li>
+                    </ul>
+                </nav>
+            </header>
+        <main>
+            <div class="colours">
+                <h2>solid colours</h2>
+                <h3 class="main-colors">main colours</h3>
+                    <ul class="gallery1" type="none">
+                        <li class="white"><a href="#">white</a></li>
+                        <li class="black"><a href="#">black</a></li>
+                        <li class="merun"><a href="#">merun</a></li>
+                        <li class="yellow"><a href="#">yellow</a></li>
+                        <li class="green"><a href="#">green</a></li>
+                        <li class="blue"><a href="#">blue</a></li>
+                        <li class="silver"><a href="#">silver</a></li>
+                        <li class="violet"><a href="#">violet</a></li>
+                        <li class="megenta"><a href="#">megenta</a></li>
+                        <li class="gold"><a href="#">transparent gold</a></li>
+                        <li class="transparent-yellow"><a href="#">transparent yellow</a></li>
+                    </ul>
+                <h3 class="custom-colors">custom colours</h3>
+                    <ul>
+
+                    </ul>
+            </div>
+            
+
+            </div>
+            <div class="colours">
+                <h2>metallic colours</h2>
+                <h3 class="main-colors2">main colours</h3>
+                    <ul class="gallery2" type="none">
+                        <li class="silver-leaf"><a href="#">silver leaf</a></li>
+                        <li class="medium-silver"><a href="#">medium silver</a></li>
+                        <li class="highspaker-silver"><a href="#">highspaker silver</a></li>
+                    </ul>
+                <h3 class="custom-colors">custom colours</h3>
+                    <ul class="customs1" type="none"></ul>
+                        <li class="Deep-bluish-violet"><a href="#">Deep bluish-violet</a></li>
+                        <li class="Pale-warm-beige"><a href="#">Pale warm-beige</a></li>
+            </div>
+            <div class="colours">
+                <h2>pearl colours</h2>
+                <h3 class="main-colors">main colours</h3>
+                    <ul class="gallery3" type="none">
+                        <li class="white-purl"><a href="#">white-pearl</a></li>
+                        <li class="green-purl"><a href="#">green-pearl</a></li>
+                        <li class="yellow-purl"><a href="#">yellow-pearl</a></li>
+                        <li class="violet-purl"><a href="#">violet-pearl</a></li>
+                        <li class="red-purl"><a href="#">red-pearl</a></li>
+                        <li class="blue-purl"><a href="#">blue-pearl</a></li>
+                        <li class="darkred-purl"><a href="#">darkred-pearl</a></li>
+                    </ul>
+                <h3 class="custom-colors2">custom colours</h3>
+                    <ul class="customs2">
+                        <li class="muted-bluise-violet"><a href="#">muted bluise-violet</a></li>
+                        <li class="Muted-teal-green"><a href="#">Muted teal-green</a></li>
+                        <li class="Deep-bluishviolet"><a href="#">Deep bluish-violet</a></li>
+                        <li class="Warm-red"><a href="#">Warm-red</a></li>
+                        <li class="Dark-muted-red"><a href="#">Dark muted-red</a></li>
+                    </ul>
+            </div>
+
+            <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
+            <select id="modelSelector">
+                <option value="./nissan_fairlady_z.glb">Datsun GT</option>
+                <option value="./porsche_turbo.glb">Model 2</option>
+                <option value="./BMW_Coupe.glb">Model 4</option>
+                <option value="./ford_mustang.glb">Model 5</option>
+                <option value="./nissan.glb">Model 6</option>
+                <option value="./koenigsegg.glb">Model 7</option>
+                <option value="./volkswagen.glb">Model 8</option>
+            </select>
+        
+            <div class="model-text-viewer">
+                <model-viewer
+                    id="modelViewer"
+                    src="./datsun_gt.glb"
+                    alt="A 3D model of a car"
+                    auto-rotate
+                    camera-controls
+                    ar
+                    shadow-intensity="1"
+                    exposure="0.8"
+                    style="width: 70%; height: 70vh; margin: 20px;"
+                    camera-position="0 0 5">
+                </model-viewer>
+                
+                <pre id="model-explanation">
+                    Model - Display Car Model
+                    Colour - Display Car Colour
+                </pre>
+        
+            </div>
+            <script>
+                
+                document.addEventListener('DOMContentLoaded', () => {
+                    const modelViewer = document.getElementById("modelViewer");
+                    const modelSelector = document.getElementById("modelSelector");
+        
+                    
+                    modelViewer.addEventListener("error", (event) => {
+                        console.error("Model failed to load:", event);
+                        alert("Error loading 3D model. Check the console for details.");
+                    });
+        
+                    
+                    modelViewer.addEventListener("load", () => {
+                        console.log("3D model loaded successfully.");
+                    });
+        
+                    
+                    modelSelector.addEventListener("change", (event) => {
+                        const selectedModel = event.target.value;
+                        modelViewer.src = selectedModel; 
+                        console.log(`Changed model to ${selectedModel}`);
+                    });
+        
+                    
+                    function checkWebGL() {
+                        const canvas = document.createElement("canvas");
+                        const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+        
+                        if (!gl) {
+                            alert("WebGL is not supported in your browser. Try updating or switching browsers.");
+                            return false;
+                        }
+                        return true;
+                    }
+        
+                    
+                    checkWebGL();
+                });
+            </script>
+            
+        </main>
+       
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>Follow Us</h3>
+            <div class="footer-icons">
+                <div>
+                    <a href="https://www.facebook.com/profile.php?id=100076070941768&mibextid=ZbWKwL" target="_blank"><img src="facebook.png" alt="Facebook"></a>
+                    <p>Facebook</p>
+                </div>
+                <div>
+                    <a href="https://www.instagram.com/masterpaintcenter?igsh=bmR1MWw4MDY2aTA2" target="_blank"><img src="instagram.png" alt="Instagram"></a>
+                    <p>Instagram</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p><img src="telephone.jpg" alt="Phone" style="width: 20px;"> 077 730 0374<br> 075 626 4364</p>
+            <p><img src="email.jpg" alt="Email" style="width: 20px;"> masterpaintscenter@gmail.com</p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Location</h3>
+            <p><img src="location.jpg" alt="Location" style="width: 20px;"> 180/5A/3, Kalapaluwawa Road, Rajagiriya</p>
+        </div>
+    </div>
+
+    <p>&copy; 2023 MASTER PAINTS (Pvt) Ltd. All rights reserved.</p>
+</footer>
+    </body>
+</html>

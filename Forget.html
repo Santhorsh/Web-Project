@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password - MASTER PAINTS</title>
+    <link rel="stylesheet" href="forgot-password.css">
+</head>
+<body>
+
+<div class="forgot-password-container">
+    <h2>Forgot Password</h2>
+    <p>Enter your registered email address, and we'll send you a link to reset your password.</p>
+    
+    <form action="send-reset-link.php" method="post" onsubmit="return validateForgotPasswordForm()">
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        <button type="submit">Send Reset Link</button>
+    </form>
+
+    <a href="login.html" class="back-to-login">Back to Login</a>
+</div>
+
+<script>
+function validateForgotPasswordForm() {
+    const email = document.getElementById("email").value;
+    if (!email.includes("@") || !email.includes(".")) {
+        alert("Please enter a valid email address.");
+        return false;
+    }
+    return true;
+}
+</script>
+
+</body>
+</html>
